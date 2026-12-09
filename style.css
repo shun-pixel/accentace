@@ -97,10 +97,9 @@ main{padding-top:var(--header-h)}
 .hero__eyebrow{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--blue-deep)}
 .hero__eyebrow span{font-family:var(--font-en);font-size:18px;font-weight:600;letter-spacing:.3em;color:var(--blue-ink);padding-right:14px;border-right:1px solid rgba(11,59,85,.35)}
 .hero__title{margin-top:clamp(14px,2vw,22px);font-size:clamp(40px,6.1vw,86px);font-weight:900;line-height:1.2;letter-spacing:.02em;color:var(--blue-ink)}
-.hero__mark{display:inline-block;padding:0 .12em 0 .04em;background:linear-gradient(transparent 66%,rgba(255,221,87,.9) 66%,rgba(255,221,87,.9) 93%,transparent 93%)}
+.hero__mark{display:inline-block;white-space:nowrap;padding:0 .12em 0 .04em;background:linear-gradient(transparent 66%,rgba(255,221,87,.9) 66%,rgba(255,221,87,.9) 93%,transparent 93%)}
 .hero__title em{font-style:normal;font-family:var(--font-en);font-weight:600;font-size:1.5em;line-height:.8;color:var(--blue);margin:0 .04em;vertical-align:-.03em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-.hero__trademark{margin-top:10px;color:var(--blue-deep);font-size:clamp(13px,1.2vw,16px);font-weight:700}
-.hero__trademark sup{margin-inline-start:.2em;font-size:.85em;line-height:0}
+.hero__trademark{display:inline-block;margin-top:.6em;margin-inline-start:-1.2em;font-size:.3em;font-weight:700;line-height:1;vertical-align:top}
 .hero__lead{margin-top:clamp(18px,2.2vw,26px);font-size:clamp(19px,1.85vw,25px);font-weight:900;line-height:1.55;letter-spacing:.02em;color:var(--blue-deep)}
 .hero__sub{margin-top:10px;font-size:clamp(15px,1.2vw,16px);line-height:1.95;color:#1D3A4A;max-width:33em}
 .hero__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(22px,2.6vw,30px)}
