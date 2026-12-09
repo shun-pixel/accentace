@@ -78,6 +78,52 @@
     }, { once: true });
   });
 
+  /* Count up each metric once when its number enters the viewport. */
+  var counters = document.querySelectorAll('[data-count-up]');
+  if (counters.length && 'IntersectionObserver' in window) {
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var countDuration = 2000;
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        counterObserver.unobserve(entry.target);
+        if (!reducedMotion.matches) countUp(entry.target);
+      });
+    });
+
+    function countUp(el) {
+      var finalValue = el.firstElementChild.textContent.trim().replace(/,/g, '');
+      var display = el.lastElementChild;
+      var fractionDigits = (finalValue.split('.')[1] || '').length;
+      var scale = Math.pow(10, fractionDigits);
+      var target = Math.round(Number(finalValue) * scale);
+      var format = new Intl.NumberFormat('ja-JP', {
+        minimumFractionDigits: fractionDigits,
+        maximumFractionDigits: fractionDigits
+      });
+      var start = performance.now();
+
+      display.textContent = format.format(0);
+      display.hidden = false;
+      el.classList.add('is-counting');
+
+      function frame(now) {
+        var progress = Math.max(0, (now - start) / countDuration);
+        if (progress >= 1 || reducedMotion.matches) {
+          display.hidden = true;
+          el.classList.remove('is-counting');
+          return;
+        }
+        var eased = progress * (2 - progress);
+        display.textContent = format.format(Math.floor(target * eased) / scale);
+        window.requestAnimationFrame(frame);
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    counters.forEach(function (el) { counterObserver.observe(el); });
+  }
+
   /* reveal on scroll */
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   function show(el) { el.classList.add('is-in'); }

@@ -150,6 +150,9 @@ main{padding-top:var(--header-h)}
 .stat:first-child{border-left:0}
 .stat__num{white-space:nowrap;font-size:clamp(26px,2.6vw,36px);font-weight:900;color:var(--blue-deep);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .stat__num small{font-size:.5em;font-weight:700;margin-left:2px}
+.stat__value{display:inline-grid;text-align:right}
+.stat__value>span{grid-area:1/1}
+.stat__value.is-counting>span:first-child{opacity:0}
 .stat__label{font-size:12px;font-weight:700;color:var(--mist);margin-top:6px;letter-spacing:.04em}
 .stats__note{grid-column:1/-1;font-size:11px;color:var(--mist);padding:8px 18px;border-top:1px solid var(--line);background:#FAFCFE;text-align:right}
 @media (max-width:900px){
